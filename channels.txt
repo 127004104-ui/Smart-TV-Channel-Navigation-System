@@ -1,0 +1,11 @@
+TA,M,Sun Music,Isaiaruvi,Raj Music
+TA,V,Sun TV,Vijay TV
+TA,C,Adithya TV
+TA,N,Sun News
+TE,M,Gemini Music
+TE,V,Gemini TV,MAA TV
+TE,C,ETV Plus
+
+HI,M,MTV Hindi
+HI,V,Star Plus
+HI,N,Aaj Tak

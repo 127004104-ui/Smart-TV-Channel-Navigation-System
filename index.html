@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart TV Channel System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        
+
+        .box {
+            background: #1e293b;
+            padding: 25px;
+            width: 420px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px #38bdf8;
+        }
+
+        h2 {
+            text-align: center;
+            color: #38bdf8;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+
+        ul {
+            margin-top: 15px;
+        }
+
+        li {
+            margin: 6px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Smart TV Channel System</h2>
+
+    <!-- Language -->
+    <select id="language" onchange="showCategory()">
+        <option value="">Select Language</option>
+        <option value="TA">Tamil</option>
+        <option value="TE">Telugu</option>
+        <option value="HI">Hindi</option>
+    </select>
+
+    <!-- Category -->
+    <select id="category" style="display:none;" onchange="showChannels()">
+        <option value="">Select Category</option>
+        <option value="Music">Music</option>
+        <option value="Movies">Movies</option>
+        <option value="Comedy">Comedy</option>
+    </select>
+
+    <!-- Channels -->
+    <ul id="channels"></ul>
+</div>
+
+<script>
+    const data = {
+        TA: {
+            Music: ["Sun Music", "Isai Aruvi"],
+            Movies: ["Sun Movies", "KTV"],
+            Comedy: ["Adithya Comedy"]
+        },
+        TE: {
+            Music: ["Gemini Music"],
+            Movies: ["Gemini Movies"],
+            Comedy: ["ETV Comedy"]
+        },
+        HI: {
+            Music: ["MTV India"],
+            Movies: ["Zee Cinema"],
+            Comedy: ["Comedy Central"]
+        }
+    };
+
+    function showCategory() {
+        document.getElementById("category").style.display = "block";
+        document.getElementById("channels").innerHTML = "";
+    }
+
+    function showChannels() {
+        const lang = document.getElementById("language").value;
+        const cat = document.getElementById("category").value;
+        const list = document.getElementById("channels");
+
+        list.innerHTML = "";
+
+        if (lang && cat) {
+            data[lang][cat].forEach(channel => {
+                const li = document.createElement("li");
+                li.textContent = channel;
+                list.appendChild(li);
+            });
+        }
+    }
+</script>
+
+</body>
+</html>
